@@ -1,0 +1,1304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizMaster | Learn. Practice. Excel.</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030b1c;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+nav {
+    min-height: 76px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #172c4c;
+    background: #040c1d;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #55baff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #dce8fa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #55baff;
+}
+
+.nav-links .active {
+    background: #51b8fa;
+    color: #041326;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search {
+    width: 190px;
+    padding: 10px 15px;
+    border: 1px solid #344b70;
+    border-radius: 25px;
+    background: #07152c;
+    color: white;
+    outline: none;
+}
+
+.login-btn {
+    color: #67c7ff;
+    text-decoration: none;
+    border: 1px solid #46baff;
+    padding: 9px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* HERO */
+.hero {
+    min-height: 390px;
+    padding: 45px 6%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 50%, #102e69 0%, transparent 42%),
+        linear-gradient(110deg, #030b1c, #071630 70%, #101a43);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    right: 5%;
+    top: -190px;
+    border: 65px solid #123475;
+    border-radius: 48%;
+    transform: rotate(-35deg);
+    opacity: 0.45;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 480px;
+    right: 10%;
+    top: 30px;
+    border: 55px solid #2257ad;
+    border-radius: 50%;
+    transform: rotate(40deg);
+    opacity: 0.5;
+}
+
+.hero-text {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #49648f;
+    border-radius: 25px;
+    color: #dcecff;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.08;
+    margin-bottom: 18px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #a9dfff, #39aaff);
+    -webkit-background-clip: text;
+    color: transparent;
+    font-style: italic;
+}
+
+.hero p {
+    color: #c3d1e8;
+    line-height: 1.6;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #64caff, #329af0);
+    color: #031326;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px #329af077;
+}
+
+.demo-link {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* SMALL DECORATIVE STARS */
+.star {
+    position: absolute;
+    color: #8acfff;
+    z-index: 1;
+    animation: glow 3s infinite alternate;
+}
+
+.star-one {
+    right: 35%;
+    top: 25%;
+    font-size: 22px;
+}
+
+.star-two {
+    right: 12%;
+    top: 40%;
+    font-size: 28px;
+}
+
+.star-three {
+    right: 28%;
+    bottom: 18%;
+    font-size: 17px;
+}
+
+@keyframes glow {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* SECTION COMMON */
+.section {
+    padding: 25px 6%;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+    border-left: 5px solid #4bbcff;
+    padding-left: 12px;
+}
+
+/* SUBJECT CARDS */
+.subject-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 13px;
+}
+
+.subject-card {
+    min-height: 135px;
+    padding: 15px;
+    border-radius: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #071326;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #0008;
+}
+
+.subject-card .icon {
+    font-size: 35px;
+    align-self: flex-end;
+}
+
+.subject-card h3 {
+    font-size: 17px;
+    margin-bottom: 3px;
+}
+
+.subject-card p {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.oops { background: linear-gradient(135deg, #b9d6ff, #7eb8f4); }
+.dbms { background: linear-gradient(135deg, #ffe0c9, #f4c49e); }
+.ai { background: linear-gradient(135deg, #ffc9d6, #f3a8bd); }
+.ds { background: linear-gradient(135deg, #b8f0e0, #80d9c5); }
+.cn { background: linear-gradient(135deg, #d5caff, #b3a3f5); }
+.coa { background: linear-gradient(135deg, #ffe6a8, #f5ca74); }
+.psm { background: linear-gradient(135deg, #b8d9ff, #8bb9f4); }
+
+/* LOWER CONTENT */
+.lower-section {
+    padding: 5px 6% 30px;
+    display: grid;
+    grid-template-columns: 1.25fr 1.2fr;
+    gap: 25px;
+}
+
+/* AI GENERATOR */
+.ai-panel {
+    min-height: 190px;
+    border: 1px solid #3b9fff;
+    border-radius: 22px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 50%, #174c9b, transparent 45%),
+        linear-gradient(120deg, #10285b, #07152e);
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.ai-panel:hover {
+    box-shadow: 0 0 25px #278fff55;
+    transform: translateY(-4px);
+}
+
+.ai-icon {
+    font-size: 85px;
+    min-width: 105px;
+    text-align: center;
+    filter: drop-shadow(0 0 12px #50aaff);
+}
+
+.ai-content {
+    position: relative;
+    z-index: 2;
+}
+
+.featured {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffd76a, #ffb83f);
+    color: #201300;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.ai-content h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.ai-content p {
+    font-size: 13px;
+    color: #c8dcf7;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.ai-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    background: linear-gradient(90deg, #8edbff, #b6a2ff);
+    color: #071326;
+    font-weight: bold;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* POPULAR QUIZZES */
+.popular-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.popular-heading h2 {
+    font-size: 21px;
+    border-left: 5px solid #4bbcff;
+    padding-left: 12px;
+}
+
+.popular-heading a {
+    color: #66c9ff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.popular-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.popular-card {
+    padding: 15px;
+    border: 1px solid #263d62;
+    background: linear-gradient(145deg, #101f3a, #071226);
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.popular-card:hover {
+    border-color: #4a9fe7;
+    transform: translateY(-4px);
+}
+
+.popular-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.popular-card h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.popular-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+}
+
+.popular-bottom small {
+    color: #b5c5df;
+    font-size: 10px;
+}
+
+.level {
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    border: 1px solid;
+}
+
+.medium { color: #c78cff; border-color: #a75cff; }
+.easy { color: #48e6b1; border-color: #30c999; }
+.hard { color: #ff819c; border-color: #ff547a; }
+
+/* FOOTER */
+footer {
+    border-top: 1px solid #1c3150;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #a9bad4;
+    font-size: 13px;
+}
+
+footer a {
+    color: #a9bad4;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+footer a:hover {
+    color: #61c3ff;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1050px) {
+    .subject-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lower-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .nav-right {
+        width: 100%;
+    }
+
+    .search {
+        flex: 1;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .subject-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lower-section {
+        padding-top: 15px;
+    }
+
+    .ai-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .popular-container {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        justify-content: center;
+        text-align: center;
+    }
+} 
+/* ABOUT QUIZMASTER */
+
+.about-section {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    background: #0b1425;
+    border-top: 1px solid #26344b;
+}
+
+.about-content {
+    max-width: 550px;
+}
+
+.about-label {
+    display: inline-block;
+    color: #f3b77e;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.about-content h2 {
+    font-size: 39px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.about-content h2 span {
+    color: #f3b77e;
+}
+
+.about-content p {
+    color: #b9c4d5;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.about-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 22px;
+    background: #f3b77e;
+    color: #25170b;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.about-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px #f3b77e44;
+}
+
+.about-cards {
+    display: grid;
+    gap: 16px;
+}
+
+.about-card {
+    padding: 22px;
+    border-radius: 17px;
+    color: #172033;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateX(7px);
+}
+
+.about-card span {
+    font-size: 30px;
+}
+
+.about-card h3 {
+    margin: 10px 0 6px;
+    font-size: 18px;
+}
+
+.about-card p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.peach {
+    background: #f3c49f;
+}
+
+.lavender {
+    background: #c9b8ed;
+}
+
+.mint {
+    background: #a6dfca;
+}
+
+@media (max-width: 800px) {
+    .about-section {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+        gap: 35px;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+}
+/* HOW IT WORKS SECTION */
+
+.how-section {
+    padding: 85px 8%;
+    background: #101b2b;
+    border-top: 1px solid #26344b;
+}
+
+.how-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.how-heading span {
+    color: #9bd9c2;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.how-heading h2 {
+    font-size: 36px;
+    margin: 14px 0;
+}
+
+.how-heading h2 em {
+    color: #9bd9c2;
+    font-style: normal;
+}
+
+.how-heading p {
+    color: #aebaca;
+    font-size: 14px;
+}
+
+.how-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.how-card {
+    position: relative;
+    padding: 28px 22px;
+    background: #a9dfca;
+    color: #172c27;
+    border-radius: 18px;
+    min-height: 220px;
+    transition: 0.3s;
+}
+
+.how-card:nth-child(even) {
+    background: #c9b8ed;
+    color: #241d36;
+}
+
+.how-card:hover {
+    transform: translateY(-8px);
+}
+
+.step-number {
+    font-size: 13px;
+    font-weight: bold;
+    opacity: 0.65;
+}
+
+.step-icon {
+    display: block;
+    font-size: 32px;
+    margin: 20px 0 13px;
+}
+
+.how-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.how-card p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .how-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .how-steps {
+        grid-template-columns: 1fr;
+    }
+}
+/* WHY QUIZMASTER */
+
+.why-section {
+    padding: 85px 8%;
+    background: #0b1425;
+    border-top: 1px solid #26344b;
+}
+
+.why-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.why-heading span {
+    color: #f3b77e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.why-heading h2 {
+    font-size: 36px;
+    margin: 14px 0;
+}
+
+.why-heading h2 em {
+    color: #f3b77e;
+    font-style: normal;
+}
+
+.why-heading p {
+    color: #aebaca;
+    font-size: 14px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.why-card {
+    padding: 27px 22px;
+    border-radius: 18px;
+    color: #202333;
+    min-height: 200px;
+    transition: 0.3s;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+}
+
+.why-card span {
+    font-size: 30px;
+}
+
+.why-card h3 {
+    margin: 18px 0 10px;
+    font-size: 17px;
+}
+
+.why-card p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.why-peach {
+    background: #f3c49f;
+}
+
+.why-lavender {
+    background: #c9b8ed;
+}
+
+.why-mint {
+    background: #a6dfca;
+}
+
+.why-rose {
+    background: #efb8c5;
+}
+
+@media (max-width: 900px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* FAQ SECTION */
+
+.faq-section {
+    padding: 85px 8%;
+    background: #101b2b;
+    border-top: 1px solid #26344b;
+}
+
+.faq-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.faq-heading span {
+    color: #c9b8ed;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.faq-heading h2 {
+    font-size: 36px;
+    margin: 14px 0;
+}
+
+.faq-heading h2 em {
+    color: #c9b8ed;
+    font-style: normal;
+}
+
+.faq-heading p {
+    color: #aebaca;
+    font-size: 14px;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    background: #1a2940;
+    border: 1px solid #34445d;
+    border-radius: 13px;
+    margin-bottom: 14px;
+    padding: 20px 23px;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: #c9b8ed;
+}
+
+.faq-item summary {
+    color: #f2f4fa;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 25px;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    color: #c9b8ed;
+    font-size: 21px;
+    top: -5px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    color: #b9c4d5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">🎓 Quiz<span>Master</span></div>
+
+    <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#subjects">Explore</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#why-us">Why QuizMaster</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+</div>
+
+ <div class="nav-right" id="navRight">        <input class="search" type="search" placeholder="⌕  Search quizzes...">
+ <a href="/login" class="login-btn">Login</a>
+<a href="/register" class="login-btn">Register</a>    </div>
+</nav>
+
+ 
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <div class="tag">⭐ Test. Learn. Grow.</div>
+
+        <h1>
+            Your Knowledge,<br>
+            <span>Our Challenge.</span>
+        </h1>
+
+        <p>
+            Explore quizzes, challenge yourself and<br>
+            level up your skills!
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#subjects" class="primary-btn">
+                Start Exploring →
+            </a>
+
+            <a href="#ai-generator" class="demo-link">
+                ▶ &nbsp; Discover AI Quiz
+            </a>
+        </div>
+    </div>
+
+    <span class="star star-one">✦</span>
+    <span class="star star-two">✦</span>
+    <span class="star star-three">✦</span>
+
+</section>
+<!-- END HERO SECTION -->
+
+<!-- SUBJECTS -->
+<section class="section" id="subjects">
+
+    <h2 class="section-title">Explore Subjects</h2>
+
+    <div class="subject-container">
+
+        <a href="ai-generator.html" class="subject-card oops">
+            <div class="icon">💻</div>
+            <div>
+                <h3>OOPS</h3>
+                <p>Programming<br>Quizzes</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card dbms">
+            <div class="icon">🗄️</div>
+            <div>
+                <h3>DBMS</h3>
+                <p>Database<br>Challenges</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card ai">
+            <div class="icon">🧠</div>
+            <div>
+                <h3>AI</h3>
+                <p>Explore<br>Intelligence</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card ds">
+            <div class="icon">📊</div>
+            <div>
+                <h3>DS</h3>
+                <p>Test Your<br>Skills</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card cn">
+            <div class="icon">🌐</div>
+            <div>
+                <h3>CN</h3>
+                <p>Network<br>Quizzes</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card coa">
+            <div class="icon">🖥️</div>
+            <div>
+                <h3>COA</h3>
+                <p>Computer<br>Architecture</p>
+            </div>
+        </a>
+
+        <a href="ai-generator.html" class="subject-card psm">
+            <div class="icon">📋</div>
+            <div>
+                <h3>PSM</h3>
+                <p>Probability &<br>Statistics</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<!-- AI GENERATOR AND POPULAR QUIZZES -->
+<section class="lower-section">
+
+    <a href="ai-generator.html" class="ai-panel" id="ai-generator">
+
+        <div class="ai-icon">📝</div>
+
+        <div class="ai-content">
+            <span class="featured">⭐ Featured</span>
+
+            <h2>AI Quiz Generator</h2>
+
+            <p>
+                Create a personalized quiz on any topic<br>
+                with just one click!
+            </p>
+
+            <span class="ai-btn">Generate Quiz →</span>
+        </div>
+
+    </a>
+
+    <div id="popular">
+
+        <div class="popular-heading">
+            <h2>Popular Quizzes</h2>
+            <a href="ai-generator.html">View All →</a>
+        </div>
+
+        <div class="popular-container">
+
+            <div class="popular-card">
+                <div class="popular-icon">🔷</div>
+                <h3>AI Fundamentals</h3>
+                <div class="popular-bottom">
+                    <small>🔥 Explore AI</small>
+                    <span class="level medium">Medium</span>
+                </div>
+            </div>
+
+            <div class="popular-card">
+                <div class="popular-icon">🗄️</div>
+                <h3>DBMS Basics</h3>
+                <div class="popular-bottom">
+                    <small>📚 Learn DBMS</small>
+                    <span class="level easy">Easy</span>
+                </div>
+            </div>
+
+            <div class="popular-card">
+                <div class="popular-icon">⌨️</div>
+                <h3>OOPS Concepts</h3>
+                <div class="popular-bottom">
+                    <small>💡 Practice OOPS</small>
+                    <span class="level hard">Hard</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT QUIZMASTER SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+        <span class="about-label">✦ GET TO KNOW US</span>
+
+        <h2>
+            Learning should be
+            <span>interesting,</span> not ordinary.
+        </h2>
+
+        <p>
+            QuizMaster is an online quiz management platform
+            designed to make learning more engaging,
+            interactive and accessible.
+        </p>
+
+        <p>
+            Explore different subjects, choose your preferred
+            difficulty level, attempt quizzes and instantly
+            evaluate your performance — all in one place.
+        </p>
+
+        <a href="#subjects" class="about-btn">
+            Explore the Platform →
+        </a>
+    </div>
+
+    <div class="about-cards">
+
+        <div class="about-card peach">
+            <span>🎯</span>
+            <h3>Our Purpose</h3>
+            <p>Make learning easier through interactive quizzes.</p>
+        </div>
+
+        <div class="about-card lavender">
+            <span>💡</span>
+            <h3>Our Approach</h3>
+            <p>Combine technology, practice and personalised quiz settings.</p>
+        </div>
+
+        <div class="about-card mint">
+            <span>🚀</span>
+            <h3>Our Goal</h3>
+            <p>Help learners build knowledge and confidence.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- END ABOUT SECTION -->
+<!-- HOW IT WORKS SECTION -->
+<section class="how-section" id="how-it-works">
+
+    <div class="how-heading">
+        <span>✦ SIMPLE AND EASY</span>
+        <h2>How does <em>QuizMaster</em> work?</h2>
+        <p>Four simple steps to make your learning experience better.</p>
+    </div>
+
+    <div class="how-steps">
+
+        <div class="how-card">
+            <div class="step-number">01</div>
+            <span class="step-icon">📚</span>
+            <h3>Choose a Subject</h3>
+            <p>Select from subjects like OOPS, DBMS, AI, Data Structures and more.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="step-number">02</div>
+            <span class="step-icon">⚙️</span>
+            <h3>Customise Your Quiz</h3>
+            <p>Choose your difficulty level and the number of questions.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="step-number">03</div>
+            <span class="step-icon">✍️</span>
+            <h3>Attempt the Quiz</h3>
+            <p>Answer the questions and test your understanding.</p>
+        </div>
+
+        <div class="how-card">
+            <div class="step-number">04</div>
+            <span class="step-icon">📊</span>
+            <h3>View Your Results</h3>
+            <p>Check your score and see how you performed.</p>
+        </div>
+
+    </div>
+</section>
+<!-- END HOW IT WORKS -->
+ <!-- WHY QUIZMASTER SECTION -->
+<section class="why-section" id="why-us">
+
+    <div class="why-heading">
+        <span>✦ WHY CHOOSE US?</span>
+        <h2>More than just <em>a quiz.</em></h2>
+        <p>A smarter and more engaging way to explore what you know.</p>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card why-peach">
+            <span>⚡</span>
+            <h3>Quick & Easy</h3>
+            <p>Start a quiz in just a few clicks with a simple and user-friendly interface.</p>
+        </div>
+
+        <div class="why-card why-lavender">
+            <span>🎯</span>
+            <h3>Customised Learning</h3>
+            <p>Select your subject, difficulty and preferred number of questions.</p>
+        </div>
+
+        <div class="why-card why-mint">
+            <span>📈</span>
+            <h3>Instant Results</h3>
+            <p>View your score and percentage immediately after completing a quiz.</p>
+        </div>
+
+        <div class="why-card why-rose">
+            <span>💻</span>
+            <h3>Learn Anywhere</h3>
+            <p>Access your quizzes through a clean, responsive web interface.</p>
+        </div>
+
+    </div>
+</section>
+<!-- END WHY QUIZMASTER -->
+ <!-- FAQ SECTION -->
+<section class="faq-section" id="faq">
+
+    <div class="faq-heading">
+        <span>✦ GOT QUESTIONS?</span>
+        <h2>Frequently Asked <em>Questions</em></h2>
+        <p>Everything you need to know about QuizMaster.</p>
+    </div>
+
+    <div class="faq-container">
+
+        <details class="faq-item">
+            <summary>What is QuizMaster?</summary>
+            <p>QuizMaster is an online quiz platform that helps students practise different subjects through interactive quizzes.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Which subjects are available?</summary>
+            <p>You can explore OOPS, DBMS, Principles of AI, Data Structures, PSM, Computer Networks and COA.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Can I choose the difficulty level?</summary>
+            <p>Yes! You can select Easy, Medium or Hard before starting your quiz.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>How will I know my score?</summary>
+            <p>Your result, score and percentage are displayed after you complete the quiz.</p>
+        </details>
+
+        <details class="faq-item">
+            <summary>Does QuizMaster generate questions using AI?</summary>
+            <p>The platform includes an AI quiz generator interface. The current quiz questions come from predefined question banks.</p>
+        </details>
+
+    </div>
+</section>
+<!-- END FAQ SECTION -->
+<!-- FOOTER -->
+<footer id="footer">
+    <div class="logo">🎓 Quiz<span>Master</span></div>
+
+    <div>Learn • Practice • Excel</div>
+
+    <div>
+        <a href="#footer">Contact</a>
+        <a href="#footer">FAQs</a>
+        <a href="#footer">Privacy Policy</a>
+    </div>
+</footer>
+<script>
+fetch("/auth-status")
+.then(response => response.json())
+.then(data => {
+    const nav = document.getElementById("navRight");
+
+    if (data.logged_in) {
+        nav.innerHTML = `
+            <span style="color:#67c7ff;">
+                Welcome, ${data.name}!
+            </span>
+            <a href="/logout" class="login-btn">Logout</a>
+        `;
+    }
+});
+</script>
+</body>
+</html>
+
+    
+ 

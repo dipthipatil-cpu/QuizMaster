@@ -1,0 +1,312 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | QuizMaster</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+
+            background:
+                radial-gradient(circle at 15% 20%, #662b6544, transparent 35%),
+                radial-gradient(circle at 85% 80%, #174d7044, transparent 35%),
+                #090b16;
+
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(#ffffff08 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+        }
+
+        .register-box {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            padding: 38px;
+
+            background: linear-gradient(
+                145deg,
+                #1b1930,
+                #111522
+            );
+
+            border: 1px solid #b17bff66;
+            border-radius: 22px;
+
+            text-align: center;
+
+            box-shadow:
+                0 0 35px #a34cff22,
+                0 20px 60px #00000066;
+
+            overflow: hidden;
+        }
+
+        .register-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ff79c6,
+                #a78bfa,
+                #70d9ff,
+                transparent
+            );
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #c5a2ff;
+            margin-bottom: 27px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .tagline {
+            color: #ff91ca;
+            font-size: 10px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            color: #d2b5ff;
+            font-size: 28px;
+            margin: 0 0 12px;
+        }
+
+        .intro {
+            color: #a9acc2;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-top: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #e8e5f5;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+
+            background: #0d1120;
+            color: white;
+
+            border: 1px solid #55446f;
+            border-radius: 10px;
+
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #777d94;
+        }
+
+        input:focus {
+            border-color: #c18aff;
+            box-shadow: 0 0 13px #b67aff33;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 27px;
+
+            background: linear-gradient(
+                100deg,
+                #a64bdb,
+                #7557e8,
+                #438ee9
+            );
+
+            color: white;
+            border: none;
+            border-radius: 10px;
+
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+
+            box-shadow: 0 5px 22px #8551e944;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px #a45bff77;
+            filter: brightness(1.12);
+        }
+
+        .login-text {
+            color: #a9acc2;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        a {
+            color: #d0a5ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #ff91ca;
+        }
+
+        .home-link {
+            display: block;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #a9acc2;
+        }
+
+        .bottom-note {
+            color: #737a91;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .register-box {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+
+        <div class="logo">
+            QUIZ<span>MASTER.</span>
+        </div>
+
+        <div class="tagline">
+            TOKYO NIGHT • JOIN THE JOURNEY
+        </div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="intro">
+            Start your learning journey.
+            Challenge yourself and discover what you know!
+        </p>
+
+        <form id="registerForm" action="/register" method="POST">
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                 <input
+    type="text"
+    id="name"
+    name="name"
+    placeholder="Enter your full name"
+    required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                 <input
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Enter your email"
+    required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Create Password</label>
+                <input
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Create a password"
+    required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                 <input
+    type="password"
+    id="confirmPassword"
+    name="confirmPassword"
+    placeholder="Confirm your password"
+    required>
+            </div>
+
+            <button type="submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+        <a href="index.html" class="home-link">
+            ← Back to Homepage
+        </a>
+
+        <p class="bottom-note">
+            LEARN • CHALLENGE • ACHIEVE
+        </p>
+
+    </div>
+
+</body>
+</html>

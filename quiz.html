@@ -1,0 +1,490 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attempt Quiz | QuizMaster</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b101b;
+    color: #f5f5fa;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 8%;
+    border-bottom: 1px solid #263247;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #8bc9ff;
+}
+
+.logo span {
+    color: white;
+}
+
+.header-tag {
+    color: #aab5c7;
+    font-size: 13px;
+}
+
+.quiz-container {
+    width: 90%;
+    max-width: 760px;
+    margin: 55px auto;
+    padding: 35px;
+    background: #151e2d;
+    border: 1px solid #34445b;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quiz-info {
+    color: #9bcfff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.quiz-label {
+    background: #26394c;
+    color: #b8e0ff;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #293548;
+    border-radius: 10px;
+    margin: 25px 0 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #73baff, #b7a4ff);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+h2 {
+    font-size: 19px;
+    color: #a9cfff;
+    margin-bottom: 18px;
+}
+
+.question {
+    font-size: 23px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    color: #ffffff;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #202c3e;
+    border: 1px solid #35445a;
+    padding: 17px;
+    margin: 13px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #293b51;
+    border-color: #83bfff;
+    transform: translateY(-2px);
+}
+
+.option:has(input:checked) {
+    background: #263c55;
+    border-color: #8bc9ff;
+}
+
+.option input {
+    accent-color: #8bc9ff;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.quiz-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+#nextBtn {
+    background: #83bfff;
+    color: #101827;
+}
+
+#nextBtn:hover {
+    background: #acd5ff;
+    transform: translateY(-2px);
+}
+
+#previousBtn {
+    background: #303d50;
+    color: white;
+}
+
+#previousBtn:hover {
+    background: #40516a;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#message {
+    color: #ffb6a8;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    .quiz-container {
+        padding: 23px;
+        margin: 30px auto;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .quiz-buttons button {
+        padding: 13px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">QUIZ<span>MASTER.</span></div>
+    <div class="header-tag">YOUR LEARNING JOURNEY</div>
+</header>
+
+<div class="quiz-container">
+
+    <div class="top-info">
+        <div class="quiz-info" id="quizInfo"></div>
+        <div class="quiz-label">QUIZ IN PROGRESS</div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <h2>Question 1</h2>
+
+    <p class="question" id="questionText">
+        Sample question will appear here.
+    </p>
+
+    <div id="options"></div>
+
+    <div class="quiz-buttons">
+        <button type="button" id="previousBtn"
+            onclick="previousQuestion()" disabled>
+            ← Previous
+        </button>
+
+        <button type="button" id="nextBtn"
+            onclick="checkAnswer()">
+            Next Question →
+        </button>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+
+<script>
+const subject = localStorage.getItem("subject");
+const difficulty = localStorage.getItem("difficulty");
+const total = Number(localStorage.getItem("questions")) || 5;
+
+ 
+const questionBank = {
+
+OOPS: [
+["What is a class in Java?", ["Blueprint of an object", "Variable", "Loop", "Method"], 0],
+["Which keyword creates an object?", ["class", "new", "static", "void"], 1],
+["Which concept hides data?", ["Inheritance", "Encapsulation", "Polymorphism", "Overloading"], 1],
+["Which keyword supports inheritance?", ["extends", "import", "return", "final"], 0],
+["What is an object?", ["Instance of a class", "A method", "A package", "A loop"], 0],
+
+["What is method overloading?", ["Same method name with different parameters", "Same method in different classes only", "Deleting a method", "Hiding a method"], 0],
+["Which feature allows runtime polymorphism?", ["Method overriding", "Constructor", "Variable", "Package"], 0],
+["Which keyword refers to the current object?", ["super", "this", "static", "final"], 1],
+["Which class cannot be instantiated directly?", ["Normal class", "Abstract class", "Child class", "Public class"], 1],
+["Which keyword implements an interface?", ["extends", "implements", "interface", "package"], 1],
+
+["What is dynamic method dispatch?", ["Runtime method selection", "Compile-time variable creation", "Memory allocation only", "Method deletion"], 0],
+["Which principle focuses on essential features and hides implementation?", ["Abstraction", "Inheritance", "Compilation", "Overloading"], 0],
+["What is constructor chaining?", ["Calling one constructor from another", "Deleting constructors", "Overriding variables", "Creating packages"], 0],
+["Which relationship represents an IS-A relationship?", ["Inheritance", "Association", "Aggregation", "Composition"], 0],
+["What happens when a subclass overrides a method?", ["Subclass provides its own implementation", "Superclass is deleted", "Object becomes abstract", "Method becomes private"], 0]
+],
+
+DBMS: [
+["What does DBMS stand for?", ["Database Management System", "Data Backup System", "Digital Base System", "Database Memory System"], 0],
+["Which key uniquely identifies a record?", ["Foreign key", "Primary key", "Secondary key", "Composite key"], 1],
+["Which SQL command retrieves data?", ["INSERT", "UPDATE", "SELECT", "DELETE"], 2],
+["What does SQL stand for?", ["Structured Query Language", "Simple Query Language", "System Question Language", "Sequential Query Logic"], 0],
+["Which normal form removes repeating groups?", ["1NF", "2NF", "3NF", "BCNF"], 0],
+
+["What is a foreign key?", ["A key referencing another table", "A unique password", "A duplicate record", "A database command"], 0],
+["Which SQL command removes a table?", ["DELETE", "DROP", "UPDATE", "SELECT"], 1],
+["What is a candidate key?", ["A minimal attribute set that uniquely identifies a record", "A duplicate column", "A foreign table", "A database view"], 0],
+["Which join returns matching rows from both tables?", ["INNER JOIN", "CROSS JOIN", "FULL JOIN", "SELF JOIN"], 0],
+["What does ACID represent?", ["Transaction properties", "Database keys", "SQL commands", "Data types"], 0],
+
+["What is transitive dependency?", ["Non-key attribute depends on another non-key attribute", "Primary key depends on itself", "Every attribute is a key", "A table has no rows"], 0],
+["Which normal form removes partial dependency?", ["1NF", "2NF", "3NF", "4NF"], 1],
+["What is a deadlock in DBMS?", ["Transactions wait indefinitely for resources", "Database is empty", "Query runs quickly", "Table is deleted"], 0],
+["Which property ensures committed changes survive failures?", ["Durability", "Atomicity", "Isolation", "Consistency"], 0],
+["What is a view in SQL?", ["A virtual table based on a query", "A physical processor", "A primary key", "A database backup"], 0]
+],
+
+PAI: [
+["What does AI stand for?", ["Artificial Intelligence", "Automatic Internet", "Advanced Information", "Applied Interface"], 0],
+["Which algorithm uses a queue?", ["DFS", "BFS", "Hill Climbing", "A*"], 1],
+["What is an intelligent agent?", ["Entity that perceives and acts", "Database table", "Programming language", "Network cable"], 0],
+["Which algorithm uses a heuristic?", ["BFS", "DFS", "A*", "Linear Search"], 2],
+["What is machine learning?", ["Learning patterns from data", "Storing files", "Designing hardware", "Sending messages"], 0],
+
+["Which search method explores the deepest node first?", ["BFS", "DFS", "Uniform Cost", "Greedy Best First"], 1],
+["What is a state-space search?", ["Exploring possible states to reach a goal", "Deleting database records", "Sorting numbers", "Compressing files"], 0],
+["What does a heuristic estimate?", ["Cost or distance towards a goal", "Computer memory size", "Number of users", "Network speed"], 0],
+["Which agent acts using condition-action rules?", ["Simple reflex agent", "Learning agent", "Goal-based agent", "Utility-based agent"], 0],
+["What is the purpose of a goal test?", ["Check whether the target state is reached", "Calculate memory", "Create a database", "Sort states"], 0],
+
+["What is the evaluation function in A*?", ["f(n) = g(n) + h(n)", "f(n) = g(n) - h(n)", "f(n) = g(n) × h(n)", "f(n) = g(n) / h(n)"], 0],
+["What is an admissible heuristic?", ["One that never overestimates the true remaining cost", "One that always overestimates", "One that ignores costs", "One that randomly selects states"], 0],
+["What is minimax used for?", ["Decision-making in competitive games", "Database normalization", "Network routing", "Sorting arrays"], 0],
+["What does alpha-beta pruning improve?", ["Efficiency of minimax search", "Database storage", "Image resolution", "Network bandwidth"], 0],
+["What is overfitting in machine learning?", ["Model performs well on training data but poorly on unseen data", "Model has no training data", "Model cannot store data", "Model always predicts randomly"], 0]
+],
+
+DS: [
+  ["Which data structure follows LIFO?", ["Queue", "Stack", "Array", "Tree"], 1],
+  ["Which data structure follows FIFO?", ["Stack", "Queue", "Graph", "Tree"], 1],
+  ["Which symbol is commonly used for a null reference?", ["0", "NULL", "1", "True"], 1],
+  ["Which structure stores elements in indexed positions?", ["Array", "Stack", "Graph", "Queue"], 0],
+  ["Which operation adds an element to a stack?", ["Pop", "Push", "Delete", "Search"], 1],
+
+  ["Which traversal visits the left subtree, root, then right subtree?", ["Preorder", "Postorder", "Inorder", "Level order"], 2],
+  ["Which data structure is used in BFS?", ["Stack", "Queue", "Array only", "Heap"], 1],
+  ["Which data structure is used in DFS?", ["Queue", "Stack", "Table", "Linked list only"], 1],
+  ["What is the time complexity of binary search?", ["O(n)", "O(log n)", "O(n²)", "O(1)"], 1],
+  ["Which linked list has links in both directions?", ["Singly", "Doubly", "Circular singly", "Linear array"], 1],
+
+  ["What is the worst-case time complexity of quicksort?", ["O(n)", "O(log n)", "O(n²)", "O(1)"], 2],
+  ["Which data structure is commonly used for priority queues?", ["Stack", "Heap", "Queue", "Array only"], 1],
+  ["What is the balance factor of an AVL tree?", ["-1, 0, or 1", "0 or 2", "1 or 2", "Any value"], 0],
+  ["Which collision resolution method uses linked lists?", ["Chaining", "Linear search", "Binary search", "Sorting"], 0],
+  ["What is the time complexity of inserting at the beginning of a linked list?", ["O(n)", "O(log n)", "O(1)", "O(n²)"], 2]
+],
+
+PSM: [
+  ["What is the probability of an impossible event?", ["0", "1", "0.5", "10"], 0],
+  ["What is the probability of a certain event?", ["0", "0.5", "1", "2"], 2],
+  ["What is the mean of 2, 4, and 6?", ["2", "3", "4", "6"], 2],
+  ["Which measure represents the middle value?", ["Mean", "Median", "Mode", "Range"], 1],
+  ["What is the square root of variance called?", ["Mean", "Median", "Standard deviation", "Mode"], 2],
+
+  ["What is the range of a dataset?", ["Mean - median", "Maximum - minimum", "Sum of values", "Number of values"], 1],
+  ["Which distribution is used for the number of successes in fixed independent trials?", ["Normal", "Binomial", "Uniform", "Exponential"], 1],
+  ["What is the sum of probabilities of all outcomes?", ["0", "0.5", "1", "100"], 2],
+  ["Which measure is most affected by extreme values?", ["Mean", "Median", "Mode", "None"], 0],
+  ["What does correlation measure?", ["Causation", "Relationship between variables", "Average", "Probability only"], 1],
+
+  ["What is the variance of a constant dataset?", ["0", "1", "100", "Undefined"], 0],
+  ["What is the probability of getting a head in a fair coin toss?", ["0", "0.25", "0.5", "1"], 2],
+  ["Which distribution is commonly represented by a bell-shaped curve?", ["Binomial", "Normal", "Poisson", "Uniform"], 1],
+  ["What does a correlation coefficient of +1 indicate?", ["No relationship", "Perfect positive correlation", "Perfect negative correlation", "Weak correlation"], 1],
+  ["In a normal distribution, mean, median and mode are:", ["All equal", "All different", "Always zero", "Undefined"], 0]
+],
+
+CN: [
+  ["What does LAN stand for?", ["Local Area Network", "Large Access Network", "Long Area Node", "Linked Access Network"], 0],
+  ["Which device connects different networks?", ["Hub", "Router", "Repeater", "Switch"], 1],
+  ["How many layers are in the OSI model?", ["4", "5", "7", "8"], 2],
+  ["Which protocol is used to browse websites securely?", ["FTP", "HTTPS", "SMTP", "Telnet"], 1],
+  ["What does IP stand for?", ["Internet Protocol", "Internal Process", "Internet Program", "Input Port"], 0],
+
+  ["Which OSI layer is responsible for routing?", ["Physical", "Data Link", "Network", "Session"], 2],
+  ["Which protocol provides reliable data delivery?", ["UDP", "TCP", "IP", "ARP"], 1],
+  ["What is the default port number of HTTP?", ["21", "25", "80", "443"], 2],
+  ["Which device forwards frames using MAC addresses?", ["Router", "Switch", "Modem", "Repeater"], 1],
+  ["What is the full form of DNS?", ["Domain Name System", "Data Network Service", "Digital Name Server", "Domain Network Security"], 0],
+
+  ["Which protocol translates IP addresses into MAC addresses in IPv4?", ["DNS", "ARP", "FTP", "SMTP"], 1],
+  ["What is the main purpose of subnetting?", ["Increase file size", "Divide a network into smaller networks", "Encrypt data", "Remove IP addresses"], 1],
+  ["Which transport protocol is connectionless?", ["TCP", "UDP", "HTTP", "FTP"], 1],
+  ["Which algorithm is commonly used by link-state routing protocols?", ["Dijkstra's algorithm", "Binary search", "Bubble sort", "DFS only"], 0],
+  ["What is the purpose of a three-way handshake in TCP?", ["Encrypt files", "Establish a connection", "Assign a MAC address", "Close a browser"], 1]
+],
+
+COA: [
+  ["What does CPU stand for?", ["Central Processing Unit", "Computer Power Unit", "Central Program Utility", "Control Processing User"], 0],
+  ["Which unit performs arithmetic operations?", ["Control Unit", "ALU", "RAM", "ROM"], 1],
+  ["Which memory is volatile?", ["ROM", "RAM", "Hard disk", "DVD"], 1],
+  ["What does ALU stand for?", ["Arithmetic Logic Unit", "Advanced Logic Utility", "Array Logic Unit", "Automatic Link Unit"], 0],
+  ["Which component controls CPU operations?", ["ALU", "Control Unit", "Cache", "RAM"], 1],
+
+  ["Which register stores the address of the next instruction?", ["IR", "PC", "MAR", "MDR"], 1],
+  ["What is the function of cache memory?", ["Permanent storage", "Reduce memory access time", "Display output", "Control input"], 1],
+  ["Which bus carries memory addresses?", ["Data bus", "Address bus", "Control bus", "Power bus"], 1],
+  ["What does ROM stand for?", ["Read Only Memory", "Random Output Memory", "Read Open Memory", "Run Only Module"], 0],
+  ["Which addressing mode uses a constant value in the instruction?", ["Immediate", "Indirect", "Register indirect", "Indexed"], 0],
+
+  ["What is pipelining used for?", ["Reduce instruction processing overlap", "Improve instruction throughput", "Increase memory size", "Remove registers"], 1],
+  ["Which hazard occurs when instructions depend on previous results?", ["Structural hazard", "Data hazard", "Control hazard", "Memory hazard"], 1],
+  ["What is the main purpose of virtual memory?", ["Increase CPU speed directly", "Provide an extended logical memory space", "Replace the ALU", "Remove cache"], 1],
+  ["Which cache mapping technique allows a block to go into any cache line?", ["Direct mapping", "Fully associative mapping", "Fixed mapping", "Sequential mapping"], 1],
+  ["What does DMA allow?", ["CPU to perform every transfer", "Direct data transfer between I/O and memory", "Permanent data deletion", "Instruction decoding"], 1]
+]
+
+
+};
+
+ let allQuestions = questionBank[subject] || questionBank.OOPS;
+
+let start = 0;
+
+if (difficulty === "Medium") {
+    start = 5;
+} else if (difficulty === "Hard") {
+    start = 10;
+}
+
+let questions = allQuestions.slice(start, start + total);
+
+if (questions.length === 0) {
+    questions = allQuestions.slice(0, 5);
+}
+
+ let current = 0;
+let answers = [];
+
+document.getElementById("quizInfo").innerText =
+    subject + " | " + difficulty + " | " + questions.length + " Questions";
+
+function showQuestion() {
+ document.getElementById("previousBtn").disabled = current === 0;
+    const q = questions[current];
+    document.getElementById("progressFill").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+    document.querySelector("h2").innerText =
+        "Question " + (current + 1) + " of " + questions.length;
+
+    document.getElementById("questionText").innerText = q[0];
+
+     document.getElementById("options").innerHTML = q[1].map((option, index) => `
+    <label class="option">
+        <input type="radio" name="answer" value="${index}"
+        ${answers[current] === index ? "checked" : ""}>
+        ${option}
+    </label>
+`).join("");
+
+    document.getElementById("message").innerText = "";
+
+     document.getElementById("nextBtn").innerText =
+    current === questions.length - 1 ? "Finish Quiz" : "Next Question";
+
+document.getElementById("previousBtn").disabled = current === 0;
+}
+
+function checkAnswer() {
+    const selected = document.querySelector('input[name="answer"]:checked');
+
+    if (!selected) {
+        document.getElementById("message").innerText =
+            "Please select an answer!";
+        return;
+    }
+
+    answers[current] = Number(selected.value);
+
+    if (current < questions.length - 1) {
+        current++;
+        showQuestion();
+    } else {
+        let score = 0;
+
+        questions.forEach((q, index) => {
+            if (answers[index] === q[2]) {
+                score++;
+            }
+        });
+
+        localStorage.setItem("score", score);
+        localStorage.setItem("totalQuestions", questions.length);
+
+        window.location.href = "result.html";
+    }
+}
+  function previousQuestion() {
+    if (current > 0) {
+        current--;
+        showQuestion();
+    }
+}
+ 
+showQuestion();
+</script>
+
+</body>
+</html>

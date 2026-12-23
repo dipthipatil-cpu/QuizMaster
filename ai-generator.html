@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Quiz Generator | QuizMaster</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 20%, #44204b55, transparent 35%),
+                radial-gradient(ellipse at 85% 80%, #173b5a55, transparent 35%),
+                #090b16;
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND DECORATION */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(#ffffff08 1px, transparent 1px),
+                linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+            background-size: 45px 45px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* HEADER */
+
+        .generator-header {
+            padding: 23px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff18;
+            background: #090b16cc;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c5a2ff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        .generator-header a {
+            color: #c5c8dc;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .generator-header a:hover {
+            color: #ff83c5;
+        }
+
+        /* MAIN CONTAINER */
+
+        .generator-container {
+            position: relative;
+            max-width: 760px;
+            margin: 65px auto;
+            padding: 48px;
+            background: linear-gradient(
+                145deg,
+                #19182b,
+                #111522
+            );
+            border: 1px solid #a77aff55;
+            border-radius: 22px;
+            box-shadow:
+                0 0 35px #a34cff18,
+                0 20px 60px #00000055;
+            overflow: hidden;
+        }
+
+        .generator-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ff75c7,
+                #9c8cff,
+                #75d9ff,
+                transparent
+            );
+        }
+
+        .tagline {
+            text-align: center;
+            color: #ff91ca;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+
+        .generator-container h1 {
+            text-align: center;
+            background: linear-gradient(
+                90deg,
+                #ff91cb,
+                #b99aff,
+                #8edbff
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: 37px;
+            margin: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a9acc2;
+            margin: 15px 0 38px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            margin: 24px 0 11px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #e8e5f5;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            background: #0d1120;
+            color: white;
+            border: 1px solid #55446f;
+            border-radius: 11px;
+            font-size: 15px;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        select:hover,
+        select:focus {
+            border-color: #c18aff;
+            box-shadow: 0 0 13px #b67aff22;
+        }
+
+        select option {
+            background: #17182a;
+            color: white;
+        }
+
+        /* GENERATE BUTTON */
+
+        .generate-btn {
+            width: 100%;
+            margin-top: 35px;
+            padding: 17px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(
+                100deg,
+                #a64bdb,
+                #7557e8,
+                #438ee9
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 22px #8551e944;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px #a45bff77;
+            filter: brightness(1.12);
+        }
+
+        .generate-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* BACK LINK */
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 28px;
+            color: #c3a2ff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ff91ca;
+        }
+
+        .bottom-note {
+            text-align: center;
+            color: #747b91;
+            font-size: 11px;
+            margin-top: 35px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .generator-header {
+                padding: 20px 6%;
+            }
+
+            .generator-container {
+                margin: 35px 16px;
+                padding: 28px 22px;
+            }
+
+            .generator-container h1 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="generator-header">
+
+        <div class="logo">
+            QUIZ<span>MASTER.</span>
+        </div>
+
+        <a href="index.html">← Back to Home</a>
+
+    </header>
+
+
+    <main class="generator-container">
+
+        <div class="tagline">
+            TOKYO NIGHT • LEARN • LEVEL UP
+        </div>
+
+        <h1>AI Quiz Generator</h1>
+
+        <p class="subtitle">
+            Choose your subject, set your challenge and
+            get ready to test your knowledge.
+        </p>
+
+
+        <form id="quizForm">
+
+            <label for="topic">Select Your Subject</label>
+
+            <select id="topic" required>
+                <option value="">Choose Your Subject</option>
+                <option value="OOPS">Object Oriented Programming (OOPS)</option>
+                <option value="DBMS">Database Management Systems (DBMS)</option>
+                <option value="PAI">Principles of Artificial Intelligence (PAI)</option>
+                <option value="DS">Data Structures (DS)</option>
+                <option value="PSM">Probability and Statistical Mathematics (PSM)</option>
+                <option value="CN">Computer Networks (CN)</option>
+                <option value="COA">Computer Organization and Architecture (COA)</option>
+            </select>
+
+
+            <label for="difficulty">Select Difficulty</label>
+
+            <select id="difficulty" required>
+                <option value="">Choose Difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+
+            <label for="questions">Number of Questions</label>
+
+            <select id="questions" required>
+                <option value="">Choose Number</option>
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+                <option value="15">15 Questions</option>
+            </select>
+
+
+            <button type="submit" class="generate-btn">
+                ✦ Generate My Quiz →
+            </button>
+
+        </form>
+
+
+        <a href="index.html" class="back-link">
+            ← Back to Homepage
+        </a>
+
+        <p class="bottom-note">
+            YOUR KNOWLEDGE. YOUR CHALLENGE. YOUR JOURNEY.
+        </p>
+
+    </main>
+
+
+    <script>
+
+        document.getElementById("quizForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Get selected quiz details
+            const subject = document.getElementById("topic").value;
+            const difficulty = document.getElementById("difficulty").value;
+            const questions = document.getElementById("questions").value;
+
+            // Save quiz settings
+            localStorage.setItem("subject", subject);
+            localStorage.setItem("difficulty", difficulty);
+            localStorage.setItem("questions", questions);
+
+            // Open quiz page
+            window.location.href = "quiz.html";
+
+        });
+
+    </script>
+
+</body>
+</html>
+

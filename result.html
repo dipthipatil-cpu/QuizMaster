@@ -1,0 +1,244 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Results | QuizMaster</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, #302052 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #123044 0%, transparent 35%),
+                #080b18;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 23px;
+            font-size: 25px;
+            font-weight: bold;
+            color: #c4b5fd;
+            border-bottom: 1px solid #292744;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #67e8f9;
+        }
+
+        .result-container {
+            width: 90%;
+            max-width: 520px;
+            margin: 65px auto;
+            padding: 40px 30px;
+            background: rgba(22, 24, 46, 0.88);
+            border: 1px solid #514078;
+            border-radius: 22px;
+            box-shadow: 0 0 45px rgba(139, 92, 246, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #c084fc, #67e8f9, #f9a8d4);
+        }
+
+        .result-icon {
+            font-size: 65px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #c4b5fd;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a5a5bd;
+            font-size: 14px;
+        }
+
+        .score {
+            font-size: 58px;
+            font-weight: bold;
+            margin: 30px 0;
+            background: linear-gradient(90deg, #c084fc, #67e8f9);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .details {
+            background: #20213a;
+            border: 1px solid #343653;
+            border-radius: 14px;
+            padding: 15px 20px;
+            color: #d4d4e8;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .details p {
+            margin: 8px 0;
+        }
+
+        #performance {
+            color: #67e8f9;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 14px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .home-btn {
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: white;
+        }
+
+        .retry-btn {
+            background: #292744;
+            color: #c4b5fd;
+            border: 1px solid #62518e;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px #8b5cf644;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #777b99;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            .result-container {
+                padding: 35px 20px;
+                margin: 40px auto;
+            }
+
+            .score {
+                font-size: 48px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>QUIZ<span>MASTER.</span></header>
+
+    <div class="result-container">
+
+        <div class="result-icon">🏆</div>
+
+        <h1>Quiz Completed!</h1>
+
+        <p class="subtitle">
+            Great effort! Here's how you performed.
+        </p>
+
+        <div class="score" id="score"></div>
+
+        <div class="details">
+            <p id="subject"></p>
+            <p id="correct"></p>
+            <p id="percentage"></p>
+            <p id="performance"></p>
+        </div>
+
+        <div class="buttons">
+            <a href="ai-generator.html" class="btn retry-btn">
+                Try Another Quiz
+            </a>
+
+             <a href="/" class="btn home-btn">
+                Back to Homepage
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 QuizMaster | Learn. Practice. Improve.
+    </footer>
+
+    <script>
+
+        const score = Number(localStorage.getItem("score")) || 0;
+        const total = Number(localStorage.getItem("totalQuestions")) || 5;
+        const subject = localStorage.getItem("subject") || "Quiz";
+
+        const percentage = Math.round((score / total) * 100);
+
+        document.getElementById("score").innerText =
+            score + " / " + total;
+
+        document.getElementById("subject").innerText =
+            "Subject: " + subject;
+
+        document.getElementById("correct").innerText =
+            "Correct Answers: " + score;
+
+        document.getElementById("percentage").innerText =
+            "Percentage: " + percentage + "%";
+
+        let performance;
+
+        if (percentage >= 80) {
+            performance = "Excellent Performance!";
+        } else if (percentage >= 50) {
+            performance = "Good Job! Keep Practising.";
+        } else {
+            performance = "Keep Learning and Improving!";
+        }
+
+        document.getElementById("performance").innerText =
+            performance;
+
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,131 @@
+ 
+/* AI QUIZ GENERATOR SECTION */
+
+.neon-ai {
+    background: linear-gradient(135deg, #0b0b18, #17102d);
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    color: white;
+    border-top: 1px solid #292044;
+}
+
+.neon-content {
+    max-width: 520px;
+}
+
+.neon-label {
+    color: #a78bfa;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.neon-heading {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.neon-heading span {
+    color: #9b72ff;
+}
+
+.neon-description {
+    color: #aaa7bd;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.neon-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 25px;
+    background: linear-gradient(90deg, #7544ed, #3977ed);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.neon-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #7544ed;
+}
+
+.neon-panel {
+    width: 380px;
+    background: #151326;
+    border: 1px solid #6842a8;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 0 35px #48217a55;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aaa7bd;
+}
+
+.status {
+    color: #70e5b1;
+}
+
+.panel-main {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.panel-symbol {
+    font-size: 55px;
+    color: #a78bfa;
+    margin-bottom: 15px;
+}
+
+.panel-main h2 {
+    font-size: 23px;
+}
+
+.panel-main p {
+    color: #aaa7bd;
+    font-size: 14px;
+}
+
+.neon-line {
+    height: 2px;
+    background: linear-gradient(90deg, #7544ed, #3977ed);
+    margin: 25px 0;
+}
+
+.panel-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    color: #a78bfa;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    .neon-ai {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .neon-heading {
+        font-size: 35px;
+    }
+
+    .neon-panel {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
