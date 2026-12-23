@@ -28,6 +28,9 @@ create_database()
 @app.route("/index.html")
 def home():
     return send_from_directory(app.root_path, "index.html")
+@app.route("/style.css")
+def stylesheet():
+    return send_from_directory(app.root_path, "style.css")
 @app.route("/ai-generator.html")
 def ai_generator():
     return send_from_directory(app.root_path, "ai-generator.html")
@@ -37,6 +40,7 @@ def quiz():
 @app.route("/result.html")
 def result():
     return send_from_directory(app.root_path, "result.html")
+
 
 
 # Registration
